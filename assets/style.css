@@ -1,5 +1,5 @@
-/* Ayyam Site v1.0.0
-   Changed: Initial release - responsive premium theme (light, dark), phone and widget styles. */
+/* Ayyam Site v1.1.0
+   Changed: versions list styles. */
 :root{--accent:#0477BF;--r:14px;--font:Inter,"Noto Sans Bengali","Hind Siliguri",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 [data-theme=dark]{--bg:#0b0c0f;--bg2:#12141a;--card:#14161c;--line:#23262e;--tx:#f2f3f5;--tx2:#9a9fab;--ac:#3aa3e8;--shadow:0 30px 80px rgba(0,0,0,.5);color-scheme:dark}
 [data-theme=light]{--bg:#f7f7f5;--bg2:#ffffff;--card:#ffffff;--line:#e4e4e0;--tx:#111216;--tx2:#5f6470;--ac:#0477BF;--shadow:0 30px 70px rgba(20,30,50,.18);color-scheme:light}
@@ -78,3 +78,9 @@ th,td{text-align:start;padding:12px 16px;border-bottom:1px solid var(--line);ver
 @media (max-width:900px){.pv-grid{grid-template-columns:1fr}.panel{position:static}.nav{position:fixed;top:58px;left:0;right:0;flex-direction:column;padding:12px 20px 18px;background:var(--bg);border-bottom:1px solid var(--line);display:none;margin:0}.nav-open .nav{display:flex}.nav a{padding:12px}.menu{display:block}}
 @media (max-width:520px){.top{gap:10px}.brand small{display:none}.tools{gap:6px;margin-left:auto}.seg button{padding:5px 9px}.hero{padding-top:48px}.steps li{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.vlist{display:grid;gap:10px}.vitem{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:0 20px}
+.vitem summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}.vitem summary::-webkit-details-marker{display:none}
+.vitem time{margin-inline-start:auto;color:var(--tx2);font-size:.85rem}.tag{padding:2px 10px;border-radius:99px;background:var(--accent);color:#fff;font-size:.72rem;font-weight:600}.tag.mute{background:var(--line);color:var(--tx2)}
+.notes{color:var(--tx2);font-size:.94rem;border-top:1px solid var(--line);padding:14px 0}.notes p{margin:0 0 8px}.notes ul{margin:0 0 8px;padding-inline-start:20px}.notes h5{margin:10px 0 4px;color:var(--tx);font-size:.95rem}
+.assets{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 18px}

@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<!-- Ayyam Site v1.0.0
-     Changed: Initial release. -->
+<!-- Ayyam Site v1.1.0
+     Changed: iPhone 14 only, dynamic Releases download button, all-versions section. -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ayyam · Prayer times, fasting and Hijri widget for iOS</title>
 <meta name="description" content="Ayyam is a Scriptable widget for iOS: prayer waqt, forbidden times, Sehri and Iftar, Hijri date and a year heatmap.">
+<meta name="ayyam-repo" content="">
 <meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="favicon.svg">
 <script>try{var u=JSON.parse(localStorage.getItem('ayyam.ui.v1')||'{}');document.documentElement.dataset.theme=u.theme==='dark'||(u.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){}</script>
@@ -18,7 +19,7 @@
 <header class="top">
   <a class="brand" href="#top" aria-label="Ayyam"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--accent)"/><path d="M40 44A16 16 0 1 1 28 18a13 13 0 0 0 12 26z" fill="#fff"/><circle cx="43" cy="22" r="3" fill="#fff"/></svg><span>Ayyam</span><small class="ver"></small></a>
   <nav class="nav" aria-label="Main">
-    <a href="#preview" data-i="nav_preview"></a><a href="#features" data-i="nav_features"></a><a href="#install" data-i="nav_install"></a><a href="#docs" data-i="nav_docs"></a><a href="#faq" data-i="nav_faq"></a>
+    <a href="#preview" data-i="nav_preview"></a><a href="#features" data-i="nav_features"></a><a href="#install" data-i="nav_install"></a><a href="#versions" data-i="nav_versions"></a><a href="#docs" data-i="nav_docs"></a><a href="#faq" data-i="nav_faq"></a>
   </nav>
   <div class="tools">
     <div class="seg" role="group" aria-label="Language"><button data-seg="lang" data-val="en" aria-pressed="false">EN</button><button data-seg="lang" data-val="bn" aria-pressed="false">বাং</button></div>
@@ -38,7 +39,7 @@
   <h1 data-i="hero_title"></h1>
   <p class="lead" data-i="hero_sub"></p>
   <div class="cta">
-    <a class="btn primary" href="ayyam.js" download="ayyam.js"><span data-i="cta_download"></span><small class="ver"></small></a>
+    <a class="btn primary dl" href="#versions" rel="noopener"><span data-i="cta_download"></span><small class="rel"></small></a>
     <button class="btn" id="copy" data-i="cta_copy"></button>
     <a class="btn ghost" href="#preview" data-i="cta_preview"></a>
   </div>
@@ -52,7 +53,6 @@
       <div class="ctl"><label data-i="c_wlang"></label><div class="seg wide"><button data-seg="wlang" data-val="en">English</button><button data-seg="wlang" data-val="bn">বাংলা</button></div></div>
       <div class="ctl"><label data-i="c_wtheme"></label><div class="seg wide"><button data-seg="wtheme" data-val="auto" data-i="c_auto"></button><button data-seg="wtheme" data-val="dark" data-i="c_dark"></button><button data-seg="wtheme" data-val="light" data-i="c_light"></button></div></div>
       <div class="ctl"><label data-i="c_cd"></label><div class="seg wide"><button data-seg="cd" data-val="live" data-i="c_live"></button><button data-seg="cd" data-val="time" data-i="c_time"></button></div></div>
-      <div class="ctl"><label for="device" data-i="c_device"></label><select id="device"></select></div>
       <form class="ctl" id="param-form"><label for="param" data-i="c_param"></label><div class="row"><input id="param" autocomplete="off" spellcheck="false" placeholder="hanafi, fast, ds+2"><button class="btn sm" data-i="c_apply"></button></div><small data-i="c_param_hint"></small></form>
       <label class="check"><input type="checkbox" id="geo"><span data-i="c_geo"></span></label><small data-i="c_geo_hint"></small>
       <button class="link" id="reset" data-i="c_reset"></button>
@@ -73,7 +73,12 @@
 <section id="install" class="sec">
   <div class="sec-head"><h2 data-i="in_title"></h2><p data-i="in_sub"></p></div>
   <ol class="steps" id="steps"></ol>
-  <div class="cta"><a class="btn primary" href="ayyam.js" download="ayyam.js"><span data-i="cta_download"></span><small class="ver"></small></a></div>
+  <div class="cta"><a class="btn primary dl" href="#versions" rel="noopener"><span data-i="cta_download"></span><small class="rel"></small></a></div>
+</section>
+
+<section id="versions" class="sec narrow">
+  <div class="sec-head"><h2 data-i="vr_title"></h2><p data-i="vr_sub"></p></div>
+  <div id="versions-list" class="vlist"></div>
 </section>
 
 <section id="docs" class="sec">

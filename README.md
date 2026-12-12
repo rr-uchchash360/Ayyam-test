@@ -1,169 +1,150 @@
+<!-- Ayyam README v1.1.0
+     Changed: Releases-based install, screenshots, contributing, per-version history. -->
 # Ayyam
 
-**English** · [বাংলা](README.bn.md)
+[![Latest release](https://img.shields.io/github/v/release/OWNER/Ayyam?label=latest&color=0477BF)](https://github.com/OWNER/Ayyam/releases/latest)
+[![iOS 15+](https://img.shields.io/badge/iOS-15%2B-555555)](#requirements)
+[![Open source](https://img.shields.io/badge/open%20source-contributions%20welcome-0477BF)](#contributing)
 
-An iOS home-screen widget (for [Scriptable](https://scriptable.app)) that shows the progress of the year and the day together with prayer times, forbidden times, fasting countdowns and the Hijri date. Available in English and বাংলা, small, medium and large sizes, light and dark.
+English | [Bangla](README.bn.md)
 
-Version 1.0.0
+Ayyam is an open source iOS widget for [Scriptable](https://scriptable.app). It shows live prayer times (waqt), forbidden times, Sehri and Iftar, the Hijri date with moon sighting, special-day countdowns, a year heatmap and weather in one widget. Everything about prayer times, Hijri dates and the heatmap is calculated on your device. The widget is available in English and Bangla, in light and dark themes, and in small, medium and large sizes.
+
+- Live preview: https://OWNER.github.io/Ayyam/
+- Latest release: https://github.com/OWNER/Ayyam/releases/latest
+- All versions with their version history: https://OWNER.github.io/Ayyam/#versions
 
 ## Screenshots
 
-### English
+Click an image to open it in full size. The website above also has a live preview that runs the real script.
 
-**Light**
+### Small
 
 <table>
-  <tr>
-    <td align="center"><img src="screenshots/small-en-light.png" width="150" alt="Small widget (English, Light)"><br><sub>Small</sub></td>
-    <td align="center"><img src="screenshots/medium-en-light.png" width="320" alt="Medium widget (English, Light)"><br><sub>Medium</sub></td>
-    <td align="center"><img src="screenshots/large-en-light.png" width="320" alt="Large widget (English, Light)"><br><sub>Large</sub></td>
-  </tr>
+<tr><th width="25%">English, light</th><th width="25%">English, dark</th><th width="25%">Bangla, light</th><th width="25%">Bangla, dark</th></tr>
+<tr><td align="center"><a href="docs/images/small-en-light.png"><img src="docs/images/small-en-light.png" alt="Small widget, English, light" width="100%"></a></td><td align="center"><a href="docs/images/small-en-dark.png"><img src="docs/images/small-en-dark.png" alt="Small widget, English, dark" width="100%"></a></td><td align="center"><a href="docs/images/small-bn-light.png"><img src="docs/images/small-bn-light.png" alt="Small widget, Bangla, light" width="100%"></a></td><td align="center"><a href="docs/images/small-bn-dark.png"><img src="docs/images/small-bn-dark.png" alt="Small widget, Bangla, dark" width="100%"></a></td></tr>
 </table>
 
-**Dark**
+### Medium
 
 <table>
-  <tr>
-    <td align="center"><img src="screenshots/small-en-dark.png" width="150" alt="Small widget (English, Dark)"><br><sub>Small</sub></td>
-    <td align="center"><img src="screenshots/medium-en-dark.png" width="320" alt="Medium widget (English, Dark)"><br><sub>Medium</sub></td>
-    <td align="center"><img src="screenshots/large-en-dark.png" width="320" alt="Large widget (English, Dark)"><br><sub>Large</sub></td>
-  </tr>
+<tr><th width="25%">English, light</th><th width="25%">English, dark</th><th width="25%">Bangla, light</th><th width="25%">Bangla, dark</th></tr>
+<tr><td align="center"><a href="docs/images/medium-en-light.png"><img src="docs/images/medium-en-light.png" alt="Medium widget, English, light" width="100%"></a></td><td align="center"><a href="docs/images/medium-en-dark.png"><img src="docs/images/medium-en-dark.png" alt="Medium widget, English, dark" width="100%"></a></td><td align="center"><a href="docs/images/medium-bn-light.png"><img src="docs/images/medium-bn-light.png" alt="Medium widget, Bangla, light" width="100%"></a></td><td align="center"><a href="docs/images/medium-bn-dark.png"><img src="docs/images/medium-bn-dark.png" alt="Medium widget, Bangla, dark" width="100%"></a></td></tr>
 </table>
 
-### বাংলা
-
-**Light**
+### Large
 
 <table>
-  <tr>
-    <td align="center"><img src="screenshots/small-bn-light.png" width="150" alt="Small widget (বাংলা, Light)"><br><sub>Small</sub></td>
-    <td align="center"><img src="screenshots/medium-bn-light.png" width="320" alt="Medium widget (বাংলা, Light)"><br><sub>Medium</sub></td>
-    <td align="center"><img src="screenshots/large-bn-light.png" width="320" alt="Large widget (বাংলা, Light)"><br><sub>Large</sub></td>
-  </tr>
-</table>
-
-**Dark**
-
-<table>
-  <tr>
-    <td align="center"><img src="screenshots/small-bn-dark.png" width="150" alt="Small widget (বাংলা, Dark)"><br><sub>Small</sub></td>
-    <td align="center"><img src="screenshots/medium-bn-dark.png" width="320" alt="Medium widget (বাংলা, Dark)"><br><sub>Medium</sub></td>
-    <td align="center"><img src="screenshots/large-bn-dark.png" width="320" alt="Large widget (বাংলা, Dark)"><br><sub>Large</sub></td>
-  </tr>
+<tr><th width="25%">English, light</th><th width="25%">English, dark</th><th width="25%">Bangla, light</th><th width="25%">Bangla, dark</th></tr>
+<tr><td align="center"><a href="docs/images/large-en-light.png"><img src="docs/images/large-en-light.png" alt="Large widget, English, light" width="100%"></a></td><td align="center"><a href="docs/images/large-en-dark.png"><img src="docs/images/large-en-dark.png" alt="Large widget, English, dark" width="100%"></a></td><td align="center"><a href="docs/images/large-bn-light.png"><img src="docs/images/large-bn-light.png" alt="Large widget, Bangla, light" width="100%"></a></td><td align="center"><a href="docs/images/large-bn-dark.png"><img src="docs/images/large-bn-dark.png" alt="Large widget, Bangla, dark" width="100%"></a></td></tr>
 </table>
 
 ## Features
 
-- **Year and day progress:** a heatmap of every day of the year and a 24-hour bar showing the prayer periods, with a live clock.
-- **Prayer times:** Fajr, Dhuhr (Jumu'ah on Fridays), Asr, Maghrib, Isha and Tahajjud, with the current period, a live countdown and what comes next.
-- **Forbidden times:** sunrise, noon and sunset, with a warning before they start.
-- **Nafl windows:** Ishraq, Chasht and Awwabin.
-- **Fasting:** Sehri and Iftar countdowns on fasting days (Ramadan, Mondays and Thursdays, Ayyam al-Bid, Ashura, Arafah), and a reminder the evening before.
-- **Hijri date:** with moon-sighting confirmation (see [Hijri dates](#hijri-dates)).
-- **Special days:** countdowns to Ramadan, Eid al-Fitr, Eid al-Adha, Shab-e-Barat, Shab-e-Meraj, Arafah and Ashura, and a mark for the odd nights of the last ten nights of Ramadan.
-- **Extras:** weather (Open-Meteo), moon phase, place name, Bangla digits.
+- Live clock (HH:MM:SS), a 24-hour bar with prayer periods, and a progress pill showing the current waqt with a ticking countdown.
+- Prayer times calculated from the sun position: Fajr and Isha at 18 degrees, Asr by Standard or Hanafi method, adjustable offset for every prayer, configurable end of Isha (half of the night by default) and Tahajjud in the last third of the night.
+- Forbidden times: after sunrise, at zenith and before sunset until Maghrib, with a warning 15 minutes ahead.
+- Nafl windows: Ishraq, Chasht, Awwabin and Tahajjud.
+- Sehri and Iftar countdowns on fasting days: Ramadan, Monday and Thursday, Ayyam al-Bid (13 to 15), Tasu'a and Ashura, Arafah, optional six fasts of Shawwal and your own dates. Eid days and the days of Tashriq are never marked as fasting days.
+- Reminder for the next sunnah fast starting from Asr, and Ramadan day count with days left and marks for the odd nights of the last ten.
+- Countdowns to Ramadan, Eid al-Fitr, Eid al-Adha, Shab-e-Barat, Shab-e-Meraj, Arafah and Ashura.
+- Hijri date with a clear data-health mark when the month start is not announced yet. On the 29th the widget asks whether the moon was sighted and remembers your answer.
+- Year heatmap: every day of the year, today filling as the day passes, Ramadan in green, weekends highlighted, Eid, Arafah and Ashura dotted.
+- Weather (current, high and low) from Open-Meteo, place name, moon phase with illumination.
+- English and Bangla (with Bangla digits), light, dark or automatic theme, custom accent colour, Celsius or Fahrenheit.
+- Tap action: large widget, timetable with status, medium or small view.
+- Local cache, retry logic, and an asterisk on the widget when location, weather or the Hijri month is not fresh.
+- Optional once-a-day update check against GitHub Releases. It only notifies; it never downloads anything.
+
+## Requirements
+
+- iPhone with iOS 15 or later. The widget is tested on iOS 15 and above; earlier versions were not tested.
+- The free [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) app.
+- Location permission for Scriptable (see step 5 below). Without it the widget uses the default location in the script.
 
 ## Installation
 
-1. Install [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) from the App Store.
-2. Open Scriptable, tap **+**, paste the contents of `ayyam.js` and name the script **Ayyam**.
-3. On the Home Screen, long-press → **+** → **Scriptable** → pick a size → **Add Widget**.
-4. Long-press the widget → **Edit Widget**:
-   - **Script:** Ayyam
-   - **When Interacting:** Run Script (needed for tap actions)
-5. Settings → Privacy & Security → Location Services → **Scriptable** → **Always** and **Precise Location**.
-6. Recommended: turn on iCloud Drive for Scriptable so your moon-sighting answers sync across devices.
+No copy and paste is needed.
+
+1. Install Scriptable from the App Store.
+2. Open the [latest release](https://github.com/OWNER/Ayyam/releases/latest) in Safari and download the file named `Ayyam vX.Y.Z.scriptable` (the version number is always the latest one shown on that page). Older versions are available from the [Releases page](https://github.com/OWNER/Ayyam/releases).
+3. Open the downloaded file (Safari downloads or the Files app), tap Share, and choose Scriptable. The script is added to Scriptable directly.
+4. Long-press the Home Screen, tap +, choose Scriptable, pick a size and add it. Tap the widget to edit it and set:
+   - Script: Ayyam
+   - When Interacting: Run Script
+   - Parameter: optional, see Widget parameters below
+5. Allow location: Settings, Privacy and Security, Location Services, Scriptable. Choose Always and turn on Precise Location.
+
+If you prefer to copy the code, the project website has a Copy script button, and `ayyam.js` in this repository is the same source.
 
 ## Widget parameters
 
-Set them in **Edit Widget → Parameter**. Separate with a comma, space, `|` or `;`, in any order.
+Set them in the widget's Parameter field. Separate with commas, in any order. Example: `bn, dark, hanafi`
 
 | Parameter | Effect |
-|---|---|
-| `en` / `bn` | Language |
-| `live` / `time` | Bangla only: ticking timers / static end times |
-| `standard` / `hanafi` | Asr method |
-| `auto` / `dark` / `light` | Theme |
-| `fast` | Treat today as a fasting day |
+| --- | --- |
+| `en` or `bn` | Language |
+| `live` or `time` | Bangla countdown style: ticking timers or static end times |
+| `hanafi` or `standard` | Asr method |
+| `auto`, `dark` or `light` | Theme |
+| `fast` | Treat every day as a fasting day (shows Sehri and Iftar) |
 | `#RRGGBB` | Accent colour |
-| `c` / `f` | Temperature unit |
-| `-1` / `0` / `1` | Hijri date shift (only for months calculated by formula) |
-| `ds+N` / `di+N` | Move Sehri end / Iftar by N minutes (for your district's table) |
+| `c` or `f` | Temperature unit |
+| `-1`, `0`, `1` | Hijri day offset for tabular months (one digit) |
+| `ds+N`, `di+N` | District offset in minutes for Sehri and Iftar |
 | `isha0.5` | Isha ends at this share of the night (0.3 to 0.667) |
-
-Example: `bn, hanafi, ds+1, di+2`
 
 ## Configuration
 
-Everything else is in the `CONFIG` block at the top of `ayyam.js`: tap action, colours, which fasts and events are shown, weather on or off, location accuracy, and more. Each option has a short comment.
+Open the script in Scriptable and edit the `CONFIG` block at the top.
 
-`tapAction` decides what a tap opens: `"large"`, `"table"` (timetable and status), `"widget"` (medium) or `"small"`.
+| Option | Purpose |
+| --- | --- |
+| `language`, `banglaDigits` | Default language and digits |
+| `asr`, `theme`, `bnCountdown` | Defaults for the parameters above |
+| `tapAction` | `large`, `table`, `widget` or `small` |
+| `accent`, `warnColor`, `alertColor` | Colours |
+| `adj`, `forbidden`, `warnMinutes` | Per-prayer offsets, forbidden windows, warning lead time |
+| `nafl`, `naflTimes` | Which nafl windows to show and how they are timed |
+| `fasting`, `reminder`, `events` | Which fasts, reminders and countdowns are active |
+| `hijriStarts`, `hijriPlanned`, `hijriOffset` | Hijri month starts and offset |
+| `ifb` | District Sehri and Iftar minutes |
+| `defaultLocation` | Used when location is unavailable |
+| `refreshMin`, `locationAccuracy`, `locationMoveKm` | Refresh and location behaviour |
+| `updateRepo` | `owner/repo` used by the update check |
 
-## How prayer times are calculated
+### Hijri months
 
-- Method: Karachi (Fajr and Isha at 18°). Asr is Standard (shadow 1×) or Hanafi (shadow 2×).
-- Sehri end is the start of Fajr, rounded down to the minute. Iftar is the start of Maghrib, rounded up.
-- Times are calculated on the device from your GPS position. No prayer-time service is used.
-- Isha lasts until half of the night by default, then "No Waqt" until Tahajjud (the last third of the night).
+Priority: months you confirmed on the device, then `hijriStarts`, then `hijriPlanned` (shifted by your confirmations), then the tabular calendar. A mark in the footer means the current month is not announced yet. On the 29th of a month with no confirmed start, tap the widget and answer whether the moon was sighted.
 
-## Hijri dates
+## Updating
 
-Hijri months start with the moon sighting, so they cannot be calculated exactly in advance. Ayyam uses, in this order:
+Download the newest `.scriptable` file from [Releases](https://github.com/OWNER/Ayyam/releases/latest) and add it through the Share sheet again. Each release has its own notes, so the version history of every version is on the Releases page and on the website under Versions. If `updateRepo` in the script is set to this repository, the widget shows an arrow in its footer when a newer release exists.
 
-1. Your own confirmations (saved in `config/hijri.json`).
-2. The dates written in `hijriStarts` (announced).
-3. The dates in `hijriPlanned` (the Islamic Foundation Bangladesh advance calendar), shifted by your latest confirmation.
-4. A tabular calculation.
+## Privacy
 
-A `*` after the Hijri date means it is planned or calculated, not announced.
+- Prayer times, Hijri dates and the heatmap are computed on your device.
+- Weather is requested from Open-Meteo with coordinates rounded to three decimals.
+- The place name comes from Apple reverse geocoding on iOS.
+- The update check sends one request to GitHub per day, and only if enabled.
+- No analytics, no accounts, no tracking.
 
-**Moon-sighting question.** On the 29th of a Hijri month, from Asr until Tahajjud, the widget shows "Moon sighting tonight". Once the announcement is made, tap the widget and answer one question: sighted or not sighted. The answer is saved and the next month starts accordingly. You can still answer for about two days.
+## Notes
 
-**Data coverage.** The built-in dates run until the end of 2027 (Hijri 1449-08). After that the widget falls back to the tabular calculation until the script is updated.
+Prayer times are calculated. For worship decisions confirm with your local authority and use the offsets (`adj`, `ds`, `di`) to match it.
 
-## Symbols
+## Contributing
 
-| Symbol | Meaning |
-|---|---|
-| `*` (accent colour) | Stale, failed or predicted data (location, weather or Hijri date) |
-| `↑` | A new version is available |
-| `✦` | An odd night of the last ten nights of Ramadan |
-| Red | Forbidden time now |
-| Orange | Forbidden time starts soon |
-| Green cells | Ramadan days in the year heatmap |
+Ayyam is an open source project and anyone can contribute to make it better: bug fixes, calculation checks, translations, new features, design improvements and documentation.
 
-## Updates
+1. Open an issue to report a bug or suggest an idea.
+2. Fork the repository and create a branch.
+3. Make your change. Keep `ayyam.js` a single self-contained file.
+4. Open a pull request describing what changed and why.
 
-Once a day the script checks the latest GitHub release. If a newer version exists, a small `↑` appears at the end of the date line, and tapping the widget shows a notice with a link to the release page. Nothing is ever downloaded or changed automatically. To update, copy the new `ayyam.js` into Scriptable.
+## For maintainers
 
-To turn this off, set `checkUpdates: false`. If you fork the project, set `updateRepo` to your own `"owner/name"`.
-
-## Data and privacy
-
-- **Location:** read on your device. A cached copy is kept in `cache/ayyam.json` (Scriptable's local folder) and deleted after 24 hours.
-- **Weather:** your coordinates, rounded to three decimals, are sent to [Open-Meteo](https://open-meteo.com). Set `showWeather: false` to stop this.
-- **Place name:** looked up by iOS.
-- **Updates:** one request to the GitHub API per day.
-- **Moon-sighting answers:** stored in `config/hijri.json` in iCloud Drive › Scriptable (or only on the device if iCloud Drive is off).
-
-No account, no tracking, no analytics.
-
-## Limitations
-
-- Calculated times can differ by a minute or two from your local mosque or the Islamic Foundation table. Use `ds+N` / `di+N` to match your district.
-- Only the Karachi method is built in.
-- At high latitudes, where the sun does not reach 18° below the horizon in summer, the widget falls back to the default location (Dhaka). Do not rely on it there.
-- Times follow the phone's time zone. Keep "Set Automatically" on when travelling.
-- Built-in Hijri dates follow the Bangladesh moon sighting. Elsewhere, confirm the month starts yourself or edit `hijriStarts`.
-
-Ayyam is a convenience tool, not a religious authority. For anything important, such as Ramadan and Eid, follow your local announcement.
-
-## Troubleshooting
-
-| Problem | What to do |
-|---|---|
-| Wrong city or a `*` next to the place | Allow **Always** and **Precise Location** for Scriptable, then open the script once in the app |
-| No weather (cloud icon with a slash) | Check your internet connection; it retries automatically |
-| Tapping the widget does nothing | Edit Widget → **When Interacting** → **Run Script** |
-| Moon-sighting question never appears | It appears only on the 29th, after Asr, and only when the next month start is not already known |
-| Times are off by a minute or two | Use `ds+N` and `di+N` |
+- `ayyam.js` in the repository root is the source. The website runs it directly, so replacing this file updates the live preview.
+- To publish a version: set `VERSION` in `ayyam.js`, export the script from Scriptable, name the file `Ayyam vX.Y.Z.scriptable`, create a GitHub release with tag `vX.Y.Z`, write the changes in the release notes, and attach the file. The download button, the version badge and the Versions section of the website update from Releases automatically. GitHub may display spaces in asset names as dots.
+- Screenshots live in `docs/images` and are named `{size}-{language}-{theme}.png`, for example `medium-en-dark.png`.
+- Replace `OWNER` in this file with your GitHub user name.

@@ -1,17 +1,12 @@
-/* Ayyam Site v1.0.0
-   Changed: Initial release - site logic, interactive iPhone home screen, live ayyam.js runner. */
+/* Ayyam Site v1.1.0
+   Changed: iPhone 14 only, dock icons fixed, dynamic Releases downloads and per-version history. */
 (function () {
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const KEY = 'ayyam.ui.v1';
-  // iOS widget point sizes per screen: [medium/large width, medium height, large height, small side]
-  const DEVICES = {
-    '375x667': { n: 'iPhone SE / 8', w: 375, h: 667, sizes: [321, 148, 324, 148], home: true },
-    '390x844': { n: 'iPhone 14', w: 390, h: 844, sizes: [338, 158, 354, 158] },
-    '393x852': { n: 'iPhone 15', w: 393, h: 852, sizes: [338, 158, 354, 158] },
-    '430x932': { n: 'iPhone 15 Pro Max', w: 430, h: 932, sizes: [364, 170, 382, 170] }
-  };
-  const def = { lang: /^bn/i.test(navigator.language) ? 'bn' : 'en', theme: 'system', size: 'medium', wlang: null, wtheme: 'auto', cd: 'live', device: '390x844', param: '', geo: false };
+  // iPhone 14 widget point sizes: [medium/large width, medium height, large height, small side]
+  const DEV = { w: 390, h: 844, sizes: [338, 158, 354, 158] };
+  const def = { lang: /^bn/i.test(navigator.language) ? 'bn' : 'en', theme: 'system', size: 'medium', wlang: null, wtheme: 'auto', cd: 'live', param: '', geo: false };
   let S = Object.assign({}, def);
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
   if (!S.wlang) S.wlang = S.lang;
@@ -28,7 +23,7 @@
     const t = I18N[S.lang]; document.documentElement.lang = S.lang;
     $$('[data-i]').forEach(e => { if (t[e.dataset.i] != null) e.textContent = t[e.dataset.i]; });
     $$('[data-i-ph]').forEach(e => { e.placeholder = t[e.dataset.iPh] || ''; });
-    renderData(); updateStatus();
+    renderData(); renderVersions(); updateStatus();
   }
   function table(head, rows) {
     return `<table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td>${i === 0 ? `<code>${c}</code>` : c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -46,7 +41,7 @@
   function syncSegs() {
     $$('[data-seg]').forEach(b => b.setAttribute('aria-pressed', String(S[b.dataset.seg] === b.dataset.val)));
     const cd = $$('[data-seg=cd]'); cd.forEach(b => { b.disabled = S.wlang !== 'bn'; });
-    $('#geo').checked = !!S.geo; $('#param').value = S.param; $('#device').value = S.device;
+    $('#geo').checked = !!S.geo; $('#param').value = S.param;
   }
   $$('[data-seg]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.seg; S[k] = b.dataset.val;
@@ -57,8 +52,6 @@
     if (k === 'size') buildPhone();
     schedule(k === 'size' ? 0 : 50);
   }));
-  $('#device').innerHTML = Object.keys(DEVICES).map(k => `<option value="${k}">${DEVICES[k].n}</option>`).join('');
-  $('#device').addEventListener('change', e => { S.device = e.target.value; save(); buildPhone(); schedule(0); });
   $('#param-form').addEventListener('submit', e => { e.preventDefault(); S.param = $('#param').value.trim(); save(); schedule(0); });
   $('#geo').addEventListener('change', e => { S.geo = e.target.checked; save(); schedule(0, true); });
   $('#reset').addEventListener('click', () => { Object.keys(localStorage).filter(k => k.indexOf('ayyam.fs') === 0).forEach(k => localStorage.removeItem(k)); schedule(0, true); });
@@ -90,7 +83,7 @@
   const tile = (t, i, x, y, lbl) => `<div class="app" style="left:${x}px;top:${y}px"><div class="tile" style="--h:${(i * 47 + 205) % 360}">${glyph(t[1])}</div>${lbl ? `<span>${t[0]}</span>` : ''}</div>`;
   let phone = null;
   function buildPhone() {
-    const D = DEVICES[S.device] || DEVICES['390x844'], SZ = D.sizes, W = SZ[0], m = (D.w - W) / 2, top = D.home ? 38 : 62, P = 92;
+    const D = DEV, SZ = D.sizes, W = SZ[0], m = (D.w - W) / 2, top = D.home ? 38 : 62, P = 92;
     const colX = i => m + i * (W - 60) / 3, fam = S.size;
     const wh = fam === 'small' ? [SZ[3], SZ[3]] : fam === 'medium' ? [W, SZ[1]] : [W, SZ[2]];
     const rowStart = fam === 'small' ? 0 : fam === 'medium' ? 2 : 4, last = Math.floor((D.h - 150 - top) / P);
@@ -99,14 +92,14 @@
       const blocked = (fam === 'small' && r < 2 && c < 2) || (r < rowStart && fam !== 'small');
       if (!blocked) { html += tile(TILES[k % TILES.length], k, colX(c), top + r * P, true); k++; }
     }
-    html += DOCK.map((t, i) => tile(t, i + 7, colX(i), D.h - 112, false)).join('');
+    html += DOCK.map((t, i) => tile(t, i + 7, colX(i), D.h - 93, false)).join('');
     const el = $('#phone'); el.className = 'phone' + (D.home ? ' hb' : '');
     el.style.setProperty('--pw', D.w + 'px'); el.style.setProperty('--ph', D.h + 'px');
     el.innerHTML = `<div class="screen"><div class="wall"></div>
       <div class="sbar"><b id="sclock"></b><i></i><span>${'<svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.7" y="5" width="3" height="6" rx=".8"/><rect x="9.4" y="2.5" width="3" height="8.5" rx=".8"/><rect x="14" y="0" width="3" height="11" rx=".8"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" stroke="currentColor"><rect x=".5" y=".5" width="21" height="11" rx="3.2" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor" stroke="none"/></svg>'}</span></div>
       ${D.home ? '' : '<div class="island"></div>'}
-      <div class="apps" aria-hidden="true">${html}</div>
       <div class="dock" style="left:${m - 10}px;width:${W + 20}px"></div>
+      <div class="apps" aria-hidden="true">${html}</div>
       <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
       <button class="wslot" id="wslot" style="left:${m}px;top:${top}px;width:${wh[0]}px;height:${wh[1]}px" aria-label="Ayyam widget"></button>
       ${D.home ? '<div class="hbtn"></div>' : '<div class="hind"></div>'}</div>`;
@@ -114,7 +107,7 @@
     phone = el; fitPhone(); tickClock();
   }
   function fitPhone() {
-    const D = DEVICES[S.device] || DEVICES['390x844'], wrap = $('#phone-wrap'); if (!wrap) return;
+    const D = DEV, wrap = $('#phone-wrap'); if (!wrap) return;
     const b = 14, aw = wrap.parentElement.clientWidth, s = Math.max(.45, Math.min(1.1, aw / (D.w + 2 * b), (innerHeight - 90) / (D.h + 2 * b)));
     wrap.style.setProperty('--s', s); wrap.style.width = (D.w + 2 * b) * s + 'px'; wrap.style.height = (D.h + 2 * b) * s + 'px';
   }
@@ -138,7 +131,7 @@
     try {
       if (force || !SRC) await loadSource();
       if (!SRC) { updateStatus(); return; }
-      const D = DEVICES[S.device] || DEVICES['390x844'];
+      const D = DEV;
       const param = [S.wlang, S.wtheme, S.wlang === 'bn' ? S.cd : '', S.param].filter(Boolean).join(',');
       const rt = AyyamRuntime.create({ mode, family: S.size, param, dark: isDark(), useGeo: S.geo, device: { w: D.w, h: D.h, sizes: D.sizes },
         onRerun: () => schedule(100, true) });
@@ -154,12 +147,59 @@
     } finally { busy = false; updateStatus(); if (again) { again = false; schedule(0); } }
   }
 
-  /* ---------- nav, repo links ---------- */
-  const h = location.hostname, rp = location.pathname.split('/')[1];
-  if (/\.github\.io$/.test(h)) { const u = `https://github.com/${h.split('.')[0]}/${rp || h}`; $$('.gh').forEach(a => { a.href = u; a.hidden = false; }); }
+  /* ---------- repo + GitHub Releases ---------- */
+  const meta = $('meta[name=ayyam-repo]');
+  let REPO = meta && meta.content && meta.content.indexOf('/') > 0 ? meta.content : '';
+  if (!REPO && /\.github\.io$/.test(location.hostname)) REPO = location.hostname.split('.')[0] + '/' + (location.pathname.split('/')[1] || location.hostname);
+  if (REPO) $$('.gh').forEach(a => { a.href = 'https://github.com/' + REPO; a.hidden = false; });
+  let REL = null, RELERR = '';
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  function md(x) {
+    const o = []; let ul = false;
+    String(x || '').split(/\r?\n/).forEach(l => {
+      l = l.trim(); const li = /^[-*]\s+(.*)/.exec(l);
+      if (li) { if (!ul) { o.push('<ul>'); ul = true; } o.push('<li>' + inl(li[1]) + '</li>'); return; }
+      if (ul) { o.push('</ul>'); ul = false; }
+      if (!l) return; const h = /^#{1,6}\s+(.*)/.exec(l); o.push(h ? '<h5>' + inl(h[1]) + '</h5>' : '<p>' + inl(l) + '</p>');
+    });
+    if (ul) o.push('</ul>'); return o.join('');
+  }
+  const scAsset = r => (r.assets || []).find(a => /\.scriptable$/i.test(a.name));
+  const latest = () => REL && (REL.find(r => !r.prerelease) || REL[0]);
+  function applyRelease() {
+    const r = latest(), a = r && scAsset(r);
+    $$('.dl').forEach(e => { e.href = a ? a.browser_download_url : REPO ? `https://github.com/${REPO}/releases/latest` : '#versions'; });
+    $$('.rel').forEach(e => { e.textContent = r ? r.tag_name : ''; });
+  }
+  function renderVersions() {
+    const t = I18N[S.lang], box = $('#versions-list'); if (!box) return;
+    if (!REPO) { box.innerHTML = `<p class="muted">${t.vr_norepo}</p>`; return; }
+    if (RELERR) { box.innerHTML = `<p class="muted">${t.vr_err} <a class="link" href="https://github.com/${REPO}/releases" target="_blank" rel="noopener">GitHub Releases</a></p>`; return; }
+    if (!REL) { box.innerHTML = `<p class="muted">${t.vr_loading}</p>`; return; }
+    if (!REL.length) { box.innerHTML = `<p class="muted">${t.vr_none}</p>`; return; }
+    const lt = latest(), loc = S.lang === 'bn' ? 'bn-BD' : 'en-US';
+    box.innerHTML = REL.map((r, i) => {
+      const d = r.published_at ? new Date(r.published_at).toLocaleDateString(loc, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+      const sc = scAsset(r), assets = (r.assets || []).slice().sort((a, b) => (b === sc) - (a === sc)).map(a => `<a class="btn sm${a === sc ? ' primary' : ''}" href="${esc(a.browser_download_url)}">${esc(a.name)} <small>${(a.size / 1024).toFixed(1)} KB</small></a>`).join('');
+      return `<details class="vitem"${i === 0 ? ' open' : ''}><summary><b>${esc(r.tag_name)}</b>${r === lt ? `<span class="tag">${t.vr_latest}</span>` : ''}${r.prerelease ? `<span class="tag mute">${t.vr_pre}</span>` : ''}<time>${d}</time></summary>
+        <div class="notes">${r.body && r.body.trim() ? md(r.body) : `<p class="muted">${t.vr_empty}</p>`}</div>
+        <div class="assets">${assets}<a class="btn sm ghost" href="https://github.com/${REPO}/archive/refs/tags/${encodeURIComponent(r.tag_name)}.zip">${t.vr_src}</a></div></details>`;
+    }).join('');
+  }
+  async function loadReleases() {
+    if (REPO) {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        REL = (await r.json()).filter(x => !x.draft);
+      } catch (e) { RELERR = String(e); }
+    }
+    applyRelease(); renderVersions();
+  }
   $('#menu').addEventListener('click', () => document.body.classList.toggle('nav-open'));
   $$('.nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('nav-open')));
 
-  applyTheme(); applyLang(); syncSegs(); buildPhone();
+  applyTheme(); applyLang(); syncSegs(); buildPhone(); loadReleases();
   Promise.all([document.fonts.load('500 10px Inter'), document.fonts.load('500 10px "Noto Sans Bengali"')].map(p => p.catch(() => 0))).then(() => run('widget', true));
 })();
